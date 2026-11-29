@@ -1,0 +1,55 @@
+# Landingpage veröffentlichen: ZIP nach upload/ hochladen, den Rest macht dieser Workflow.
+# Die ZIP mit der höchsten Version im Namen gewinnt (z. B. coralheartstudio-1.0.1.zip vor coralheartstudio-1.0.0.zip).
+# Öffentliches Repo: Actions-Minuten kosten nichts.
+name: Landingpage veröffentlichen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'upload/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neueste ZIP entpacken
+        run: |
+          set -euo pipefail
+          ZIP=$(ls upload/*.zip 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -z "$ZIP" ]; then echo "::error::Keine ZIP in upload/ gefunden"; exit 1; fi
+          echo "Veröffentliche: $ZIP"
+          rm -rf _roh _site
+          mkdir _roh _site
+          unzip -q "$ZIP" -d _roh
+          rm -rf _roh/__MACOSX
+          # index.html suchen (falls die ZIP einen Ordner um alles enthält)
+          IDX=$(find _roh -maxdepth 3 -name index.html | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
+          if [ -z "$IDX" ]; then echo "::error::Keine index.html in der ZIP"; exit 1; fi
+          cp -a "$(dirname "$IDX")"/. _site/
+          touch _site/.nojekyll
+          echo "Dateien:"; find _site -type f | sort | head -50
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
