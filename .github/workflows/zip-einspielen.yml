@@ -1,4 +1,4 @@
-name: ZIP einspielen und alte ZIPs löschen
+name: ZIP einspielen und alte ZIPs löschen (letzte 2 bleiben)
 
 # Läuft bei jedem Upload einer ZIP in upload/ und lässt sich unter "Actions" auch von Hand starten.
 on:
@@ -27,8 +27,8 @@ jobs:
           mkdir -p docs
           unzip -q -o "$neueste" -d docs
 
-          # alle ZIPs außer der neuesten löschen
-          git ls-files 'upload/coralheartstudio-*.zip' | grep -vxF "$neueste" | xargs -r git rm -q
+          # alle ZIPs löschen, außer den letzten 2
+          git ls-files 'upload/coralheartstudio-*.zip' | sort -V | head -n -2 | xargs -r git rm -q
 
           # alte Seitendateien im Hauptordner entfernen (nur wenn docs/ die Seite enthält)
           if [ -f docs/index.html ]; then
@@ -43,5 +43,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Seite aktualisiert aus $(basename "$neueste"), alte ZIPs entfernt"
+          git diff --cached --quiet || git commit -m "Seite aktualisiert aus $(basename "$neueste"), alte ZIPs entfernt (letzte 2 bleiben)"
           git push
