@@ -1,0 +1,35 @@
+name: ZIP einspielen und alte ZIPs löschen
+
+# Läuft, sobald eine ZIP in upload/ hochgeladen wird.
+on:
+  push:
+    paths:
+      - "upload/coralheartstudio-*.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  einspielen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neueste ZIP entpacken, alle anderen ZIPs löschen
+        run: |
+          # neueste Version (1_0_9 < 1_0_10), nach Versionsnummer sortiert
+          neueste=$(git ls-files 'upload/coralheartstudio-*.zip' | sort -V | tail -n 1)
+          [ -z "$neueste" ] && exit 0
+          echo "Spiele ein: $neueste"
+
+          # Seite aktualisieren: Dateien im Hauptordner überschreiben
+          unzip -q -o "$neueste" -d .
+
+          # alle ZIPs außer der neuesten löschen
+          git ls-files 'upload/coralheartstudio-*.zip' | grep -vxF "$neueste" | xargs -r git rm -q
+
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Seite aktualisiert aus $(basename "$neueste"), alte ZIPs entfernt"
+          git push
