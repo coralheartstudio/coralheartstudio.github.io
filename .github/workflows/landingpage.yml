@@ -45,6 +45,20 @@ jobs:
           touch _site/.nojekyll
           echo "Dateien:"; find _site -type f | sort | head -50
 
+      - name: Testhinweis anwenden
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          cfg = json.load(open("testhinweis.json")) if os.path.isfile("testhinweis.json") else {}
+          for app in ["atoll", "appbelix"]:
+              if cfg.get(app, True): continue
+              p = f"_site/{app}/index.html"
+              s = open(p, encoding="utf-8").read()
+              s = re.sub(r"<!--TEST-->.*?<!--/TEST-->", "", s, flags=re.S)
+              open(p, "w", encoding="utf-8").write(s)
+              print("Testhinweis entfernt:", app)
+          PY
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
@@ -53,3 +67,4 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
+        
