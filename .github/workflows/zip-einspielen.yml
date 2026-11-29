@@ -1,7 +1,8 @@
 name: ZIP einspielen und alte ZIPs löschen
 
-# Läuft, sobald eine ZIP in upload/ hochgeladen wird.
+# Läuft bei jedem Upload einer ZIP in upload/ und lässt sich unter "Actions" auch von Hand starten.
 on:
+  workflow_dispatch:
   push:
     paths:
       - "upload/coralheartstudio-*.zip"
@@ -15,18 +16,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Neueste ZIP entpacken, alle anderen ZIPs löschen
+      - name: Neueste ZIP nach docs/ entpacken, Rest aufräumen
         run: |
           # neueste Version (1_0_9 < 1_0_10), nach Versionsnummer sortiert
           neueste=$(git ls-files 'upload/coralheartstudio-*.zip' | sort -V | tail -n 1)
           [ -z "$neueste" ] && exit 0
           echo "Spiele ein: $neueste"
 
-          # Seite aktualisieren: Dateien im Hauptordner überschreiben
-          unzip -q -o "$neueste" -d .
+          # Seite nach docs/ entpacken (bestehende Dateien werden überschrieben)
+          mkdir -p docs
+          unzip -q -o "$neueste" -d docs
 
           # alle ZIPs außer der neuesten löschen
           git ls-files 'upload/coralheartstudio-*.zip' | grep -vxF "$neueste" | xargs -r git rm -q
+
+          # alte Seitendateien im Hauptordner entfernen (nur wenn docs/ die Seite enthält)
+          if [ -f docs/index.html ]; then
+            for f in $(ls -A); do
+              case "$f" in
+                .git|.github|docs|upload|README*|LICENSE*|CNAME) ;;
+                *) rm -rf -- "$f" ;;
+              esac
+            done
+          fi
 
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
