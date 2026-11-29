@@ -1,0 +1,20 @@
+{
+ "titel": "Atoll – Das Inselspiel",
+ "kurz": "Baue deine Insel, erforsche Neues und handle im Hafen.",
+ "blocks": [
+  {
+   "p": "Baue deine eigene Insel aus, erforsche neue Möglichkeiten und handle im Hafen."
+  },
+  {
+   "h": "Das erwartet dich"
+  },
+  {
+   "ul": [
+    "Eigene Insel ausbauen",
+    "Forschung und Hafenhandel",
+    "Flaschenpost von anderen Spielern",
+    "Rangliste zum Vergleichen"
+   ]
+  }
+ ]
+}

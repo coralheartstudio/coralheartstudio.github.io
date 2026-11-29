@@ -1,0 +1,20 @@
+{
+ "titel": "Atoll – ostrovní hra",
+ "kurz": "Postav svůj ostrov, objevuj nové věci a obchoduj v přístavu.",
+ "blocks": [
+  {
+   "p": "Rozšiřuj svůj vlastní ostrov, objevuj nové možnosti a obchoduj v přístavu."
+  },
+  {
+   "h": "Co tě čeká"
+  },
+  {
+   "ul": [
+    "Rozvíjej vlastní ostrov",
+    "Výzkum a obchod v přístavu",
+    "Pošta v lahvi od ostatních hráčů",
+    "Žebříček pro srovnání"
+   ]
+  }
+ ]
+}

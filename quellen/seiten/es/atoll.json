@@ -1,0 +1,20 @@
+{
+ "titel": "Atoll – El juego de islas",
+ "kurz": "Construye tu isla, explora novedades y comercia en el puerto.",
+ "blocks": [
+  {
+   "p": "Amplía tu propia isla, explora nuevas posibilidades y comercia en el puerto."
+  },
+  {
+   "h": "Lo que te espera"
+  },
+  {
+   "ul": [
+    "Ampliar tu propia isla",
+    "Investigación y comercio en el puerto",
+    "Mensajes en una botella de otros jugadores",
+    "Ranking para compararte"
+   ]
+  }
+ ]
+}

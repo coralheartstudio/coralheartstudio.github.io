@@ -1,0 +1,20 @@
+{
+ "titel": "Atoll – a szigetjáték",
+ "kurz": "Építsd ki a szigeted, fedezz fel újdonságokat, és kereskedj a kikötőben.",
+ "blocks": [
+  {
+   "p": "Fejleszd a saját szigeted, fedezz fel új lehetőségeket, és kereskedj a kikötőben."
+  },
+  {
+   "h": "Ez vár rád"
+  },
+  {
+   "ul": [
+    "Építsd ki a saját szigeted",
+    "Kutatás és kikötői kereskedelem",
+    "Üzenet a palackból más játékosoktól",
+    "Ranglista az összehasonlításhoz"
+   ]
+  }
+ ]
+}

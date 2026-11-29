@@ -1,0 +1,7 @@
+{
+  "_hinweis": "Ordnername in store/ -> Play-Locale. VORSCHLAG, nicht geprueft: vor dem ersten echten Lauf mit der Sprachliste der Play Console vergleichen (Store-Eintraege > Uebersetzungen verwalten). Ein falscher Code wird vom Upload gemeldet, die anderen Sprachen laufen weiter.",
+  "de": "de-DE", "en": "en-US", "pt-BR": "pt-BR", "ko": "ko-KR", "pl": "pl-PL", "cs": "cs-CZ",
+  "hi": "hi-IN", "ja": "ja-JP", "vi": "vi", "fil": "fil", "id": "id", "ar": "ar",
+  "th": "th", "ro": "ro", "fr": "fr-FR", "it": "it-IT", "nl": "nl-NL", "bn": "bn-BD",
+  "ru": "ru-RU", "tr": "tr-TR", "uk": "uk", "zh-TW": "zh-TW", "es": "es-ES"
+}

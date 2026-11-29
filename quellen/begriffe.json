@@ -1,0 +1,365 @@
+{
+ "_hinweis": "Quelle: public/js/texte/<kennung>.js der Atoll-ZIP 1.173.6 (Schlüssel nav.insel, forschung.titel, nav.hafen, flaschenpost.titel, rangliste.titel, app.fuss.impressum, app.fuss.datenschutz).",
+ "begriffe": {
+  "ar": {
+   "insel": "الجزيرة",
+   "forschung": "البحث",
+   "hafen": "الميناء",
+   "flaschenpost": "رسالة من الزجاجة",
+   "rangliste": "التصنيف",
+   "impressum": "بيانات الناشر",
+   "datenschutz": "الخصوصية"
+  },
+  "bn": {
+   "insel": "দ্বীপ",
+   "forschung": "গবেষণা",
+   "hafen": "বন্দর",
+   "flaschenpost": "বোতল-বার্তা",
+   "rangliste": "র‍্যাঙ্কিং",
+   "impressum": "ইম্প্রেসুম",
+   "datenschutz": "গোপনীয়তা"
+  },
+  "cs": {
+   "insel": "Ostrov",
+   "forschung": "Výzkum",
+   "hafen": "Přístav",
+   "flaschenpost": "Pošta v lahvi",
+   "rangliste": "Žebříček",
+   "impressum": "Impressum",
+   "datenschutz": "Ochrana osobních údajů"
+  },
+  "de": {
+   "insel": "Insel",
+   "forschung": "Forschung",
+   "hafen": "Hafen",
+   "flaschenpost": "Post aus der Flasche",
+   "rangliste": "Rangliste",
+   "impressum": "Impressum",
+   "datenschutz": "Datenschutz"
+  },
+  "el": {
+   "insel": "Νησί",
+   "forschung": "Έρευνα",
+   "hafen": "Λιμάνι",
+   "flaschenpost": "Μήνυμα από το μπουκάλι",
+   "rangliste": "Κατάταξη",
+   "impressum": "Impressum",
+   "datenschutz": "Απόρρητο"
+  },
+  "en": {
+   "insel": "Island",
+   "forschung": "Research",
+   "hafen": "Harbour",
+   "flaschenpost": "Message in a bottle",
+   "rangliste": "Leaderboard",
+   "impressum": "Legal notice",
+   "datenschutz": "Privacy policy"
+  },
+  "es": {
+   "insel": "Isla",
+   "forschung": "Investigación",
+   "hafen": "Puerto",
+   "flaschenpost": "Mensaje en una botella",
+   "rangliste": "Ranking",
+   "impressum": "Aviso legal",
+   "datenschutz": "Privacidad"
+  },
+  "fa": {
+   "insel": "جزیره",
+   "forschung": "پژوهش",
+   "hafen": "بندر",
+   "flaschenpost": "نامه از بطری",
+   "rangliste": "رتبه‌بندی",
+   "impressum": "اطلاعات قانونی (Impressum)",
+   "datenschutz": "حریم خصوصی"
+  },
+  "fil": {
+   "insel": "Isla",
+   "forschung": "Pananaliksik",
+   "hafen": "Daungan",
+   "flaschenpost": "Sulat sa bote",
+   "rangliste": "Talaan ng ranggo",
+   "impressum": "Impressum",
+   "datenschutz": "Privacy"
+  },
+  "fr": {
+   "insel": "Île",
+   "forschung": "Recherche",
+   "hafen": "Port",
+   "flaschenpost": "Message de la bouteille à la mer",
+   "rangliste": "Classement",
+   "impressum": "Mentions légales",
+   "datenschutz": "Confidentialité"
+  },
+  "gu": {
+   "insel": "ટાપુ",
+   "forschung": "સંશોધન",
+   "hafen": "બંદર",
+   "flaschenpost": "બોટલમાંનો સંદેશ",
+   "rangliste": "રેન્કિંગ",
+   "impressum": "કાનૂની માહિતી (Impressum)",
+   "datenschutz": "ગોપનીયતા"
+  },
+  "ha": {
+   "insel": "Tsibiri",
+   "forschung": "Bincike",
+   "hafen": "Tashar jirgi",
+   "flaschenpost": "Wasiƙa daga kwalba",
+   "rangliste": "Jerin matsayi",
+   "impressum": "Bayanan doka (Impressum)",
+   "datenschutz": "Sirri"
+  },
+  "he": {
+   "insel": "אי",
+   "forschung": "מחקר",
+   "hafen": "נמל",
+   "flaschenpost": "הודעה בבקבוק",
+   "rangliste": "דירוג",
+   "impressum": "Impressum",
+   "datenschutz": "פרטיות"
+  },
+  "hi": {
+   "insel": "द्वीप",
+   "forschung": "शोध",
+   "hafen": "बंदरगाह",
+   "flaschenpost": "बोतल की डाक",
+   "rangliste": "रैंकिंग",
+   "impressum": "इम्प्रेसम",
+   "datenschutz": "गोपनीयता"
+  },
+  "hu": {
+   "insel": "Sziget",
+   "forschung": "Kutatás",
+   "hafen": "Kikötő",
+   "flaschenpost": "Üzenet a palackból",
+   "rangliste": "Ranglista",
+   "impressum": "Impresszum",
+   "datenschutz": "Adatvédelem"
+  },
+  "id": {
+   "insel": "Pulau",
+   "forschung": "Riset",
+   "hafen": "Pelabuhan",
+   "flaschenpost": "Surat dalam botol",
+   "rangliste": "Peringkat",
+   "impressum": "Impressum",
+   "datenschutz": "Privasi"
+  },
+  "it": {
+   "insel": "Isola",
+   "forschung": "Ricerca",
+   "hafen": "Porto",
+   "flaschenpost": "Messaggio in bottiglia",
+   "rangliste": "Classifica",
+   "impressum": "Note legali",
+   "datenschutz": "Privacy"
+  },
+  "ja": {
+   "insel": "島",
+   "forschung": "研究",
+   "hafen": "港",
+   "flaschenpost": "ボトルメール",
+   "rangliste": "ランキング",
+   "impressum": "運営者情報",
+   "datenschutz": "プライバシー"
+  },
+  "jv": {
+   "insel": "Pulo",
+   "forschung": "Riset",
+   "hafen": "Pelabuhan",
+   "flaschenpost": "Layang saka gendul",
+   "rangliste": "Peringkat",
+   "impressum": "Impressum",
+   "datenschutz": "Privasi"
+  },
+  "km": {
+   "insel": "កោះ",
+   "forschung": "ការស្រាវជ្រាវ",
+   "hafen": "កំពង់ផែ",
+   "flaschenpost": "សំបុត្រពីក្នុងដបទឹក",
+   "rangliste": "តារាងចំណាត់ថ្នាក់",
+   "impressum": "ព័ត៌មានផ្លូវច្បាប់ (Impressum)",
+   "datenschutz": "ភាពឯកជន"
+  },
+  "kn": {
+   "insel": "ದ್ವೀಪ",
+   "forschung": "ಸಂಶೋಧನೆ",
+   "hafen": "ಬಂದರು",
+   "flaschenpost": "ಬಾಟಲಿಯಲ್ಲಿ ಬಂದ ಸಂದೇಶ",
+   "rangliste": "ಶ್ರೇಯಾಂಕ",
+   "impressum": "ಕಾನೂನು ಮಾಹಿತಿ (Impressum)",
+   "datenschutz": "ಗೋಪ್ಯತೆ"
+  },
+  "ko": {
+   "insel": "섬",
+   "forschung": "연구",
+   "hafen": "항구",
+   "flaschenpost": "유리병 편지",
+   "rangliste": "랭킹",
+   "impressum": "법적 고지(Impressum)",
+   "datenschutz": "개인정보 처리방침"
+  },
+  "ml": {
+   "insel": "ദ്വീപ്",
+   "forschung": "ഗവേഷണം",
+   "hafen": "തുറമുഖം",
+   "flaschenpost": "കുപ്പിയിൽ നിന്നുള്ള സന്ദേശം",
+   "rangliste": "റാങ്കിങ്",
+   "impressum": "നിയമവിവരങ്ങൾ (Impressum)",
+   "datenschutz": "സ്വകാര്യത"
+  },
+  "mr": {
+   "insel": "बेट",
+   "forschung": "संशोधन",
+   "hafen": "बंदर",
+   "flaschenpost": "बाटलीतील डाक",
+   "rangliste": "रँकिंग",
+   "impressum": "इम्प्रेसम",
+   "datenschutz": "गोपनीयता"
+  },
+  "my": {
+   "insel": "ကျွန်း",
+   "forschung": "သုတေသန",
+   "hafen": "ဆိပ်ကမ်း",
+   "flaschenpost": "ပုလင်းထဲက စာ",
+   "rangliste": "ထိပ်တန်းစာရင်း",
+   "impressum": "Impressum",
+   "datenschutz": "ကိုယ်ရေးအချက်အလက်ကာကွယ်မှု"
+  },
+  "nl": {
+   "insel": "Eiland",
+   "forschung": "Onderzoek",
+   "hafen": "Haven",
+   "flaschenpost": "Post uit de fles",
+   "rangliste": "Ranglijst",
+   "impressum": "Colofon",
+   "datenschutz": "Privacy"
+  },
+  "pa": {
+   "insel": "ਟਾਪੂ",
+   "forschung": "ਖੋਜ",
+   "hafen": "ਬੰਦਰਗਾਹ",
+   "flaschenpost": "ਬੋਤਲ ਵਿੱਚੋਂ ਡਾਕ",
+   "rangliste": "ਦਰਜਾਬੰਦੀ",
+   "impressum": "ਇੰਪ੍ਰੈਸਮ",
+   "datenschutz": "ਗੌਪਨੀਯਤਾ"
+  },
+  "pl": {
+   "insel": "Wyspa",
+   "forschung": "Badania",
+   "hafen": "Port",
+   "flaschenpost": "List w butelce",
+   "rangliste": "Ranking",
+   "impressum": "Impressum",
+   "datenschutz": "Prywatność"
+  },
+  "pt": {
+   "insel": "Ilha",
+   "forschung": "Pesquisa",
+   "hafen": "Porto",
+   "flaschenpost": "Mensagem na garrafa",
+   "rangliste": "Classificação",
+   "impressum": "Aviso legal",
+   "datenschutz": "Política de privacidade"
+  },
+  "ro": {
+   "insel": "Insulă",
+   "forschung": "Cercetare",
+   "hafen": "Port",
+   "flaschenpost": "Mesaj în sticlă",
+   "rangliste": "Clasament",
+   "impressum": "Date legale",
+   "datenschutz": "Confidențialitate"
+  },
+  "ru": {
+   "insel": "Остров",
+   "forschung": "Исследования",
+   "hafen": "Порт",
+   "flaschenpost": "Бутылочная почта",
+   "rangliste": "Рейтинг",
+   "impressum": "Выходные данные",
+   "datenschutz": "Конфиденциальность"
+  },
+  "sv": {
+   "insel": "Ö",
+   "forschung": "Forskning",
+   "hafen": "Hamn",
+   "flaschenpost": "Post ur flaskan",
+   "rangliste": "Rankning",
+   "impressum": "Impressum",
+   "datenschutz": "Integritet"
+  },
+  "sw": {
+   "insel": "Kisiwa",
+   "forschung": "Utafiti",
+   "hafen": "Bandari",
+   "flaschenpost": "Ujumbe kutoka chupani",
+   "rangliste": "Orodha ya viwango",
+   "impressum": "Taarifa za kisheria",
+   "datenschutz": "Faragha"
+  },
+  "ta": {
+   "insel": "தீவு",
+   "forschung": "ஆராய்ச்சி",
+   "hafen": "துறைமுகம்",
+   "flaschenpost": "புட்டிக் கடிதம்",
+   "rangliste": "தரவரிசை",
+   "impressum": "இம்ப்ரசும்",
+   "datenschutz": "தனியுரிமை"
+  },
+  "te": {
+   "insel": "ద్వీపం",
+   "forschung": "పరిశోధన",
+   "hafen": "ఓడరేవు",
+   "flaschenpost": "సీసాలో తపాలా",
+   "rangliste": "ర్యాంకింగ్",
+   "impressum": "ఇంప్రెసమ్",
+   "datenschutz": "గోప్యత"
+  },
+  "th": {
+   "insel": "เกาะ",
+   "forschung": "วิจัย",
+   "hafen": "ท่าเรือ",
+   "flaschenpost": "จดหมายจากในขวด",
+   "rangliste": "อันดับ",
+   "impressum": "Impressum",
+   "datenschutz": "ความเป็นส่วนตัว"
+  },
+  "tr": {
+   "insel": "Ada",
+   "forschung": "Araştırma",
+   "hafen": "Liman",
+   "flaschenpost": "Şişeden gelen posta",
+   "rangliste": "Sıralama",
+   "impressum": "Impressum",
+   "datenschutz": "Gizlilik"
+  },
+  "uk": {
+   "insel": "Острів",
+   "forschung": "Дослідження",
+   "hafen": "Гавань",
+   "flaschenpost": "Пошта з пляшки",
+   "rangliste": "Рейтинг",
+   "impressum": "Імпресум",
+   "datenschutz": "Конфіденційність"
+  },
+  "ur": {
+   "insel": "جزیرہ",
+   "forschung": "تحقیق",
+   "hafen": "بندرگاہ",
+   "flaschenpost": "بوتل کی ڈاک",
+   "rangliste": "رینکنگ",
+   "impressum": "امپریسم",
+   "datenschutz": "رازداری"
+  },
+  "vi": {
+   "insel": "Đảo",
+   "forschung": "Nghiên cứu",
+   "hafen": "Cảng",
+   "flaschenpost": "Thư trong chai",
+   "rangliste": "Bảng xếp hạng",
+   "impressum": "Impressum",
+   "datenschutz": "Quyền riêng tư"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+[
+{"id":"lovebarometer","name":"Lovebarometer","play":"com.app.lovebarometer","kategorie":"LifestyleApplication","browser":"https://lovebarometer.web.app/","datenschutz":"https://lovebarometer.web.app/datenschutz.html","test":null},
+{"id":"atoll","name":"Atoll","play":"app.atoll.spiel","kategorie":"GameApplication","browser":"https://atoll-1f74e.web.app/","datenschutz":"https://atoll-1f74e.web.app/datenschutz.html","test":"https://groups.google.com/g/lovebarometer"},
+{"id":"appbelix","name":"Appbelix","play":"app.promotionplatform","kategorie":"BusinessApplication","browser":null,"datenschutz":"https://promotion-platform-app.web.app/datenschutz","test":"https://groups.google.com/g/appbelix"}
+]

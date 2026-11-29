@@ -1,0 +1,46 @@
+{
+ "titel": "Appbelix – Promoción de apps",
+ "kurz": "Descubre apps, apoya a desarrolladores y presenta tu propia app.",
+ "blocks": [
+  {
+   "p": "Appbelix conecta a usuarios de apps con desarrolladores independientes de Android."
+  },
+  {
+   "h": "Descubre apps nuevas"
+  },
+  {
+   "ul": [
+    "Descubre apps de Android interesantes de distintos desarrolladores.",
+    "Explora categorías y presentaciones de apps.",
+    "Prueba apps nuevas y guarda los descubrimientos que te gusten."
+   ]
+  },
+  {
+   "h": "Apoya a desarrolladores"
+  },
+  {
+   "ul": [
+    "Invita a otras personas con tu código de invitación personal.",
+    "Acumula minutos activos cuando las personas que invitaste usan de verdad las apps destacadas.",
+    "Usa tu saldo para desbloquear presentaciones de tu propia app."
+   ]
+  },
+  {
+   "h": "Presenta tu propia app"
+  },
+  {
+   "ul": [
+    "Envía tu app de Android gratis.",
+    "Diseña la presentación de tu app con una descripción y capturas de pantalla.",
+    "Llega a nuevos usuarios.",
+    "Desbloquea más presentaciones con los minutos activos que acumules."
+   ]
+  },
+  {
+   "p": "Participar es gratis. Lo que cuenta es el uso real de las apps, no solo las descargas."
+  },
+  {
+   "p": "Appbelix – Descubrir juntos. Crecer juntos."
+  }
+ ]
+}
