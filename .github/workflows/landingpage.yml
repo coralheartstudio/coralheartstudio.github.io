@@ -1,9 +1,5 @@
 name: Landingpage veröffentlichen
 
-# Nimmt die ZIP mit der höchsten Version aus upload/ (coralheartstudio-<Version>.zip),
-# entpackt sie und veröffentlicht sie über GitHub Pages.
-# Die Version darf mit Punkten ODER Unterstrichen ODER Bindestrichen geschrieben sein:
-# coralheartstudio-1.0.18.zip = coralheartstudio-1_0_18.zip = coralheartstudio-1-0-18.zip
 on:
   push:
     branches: [main]
@@ -21,11 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -61,7 +54,6 @@ jobs:
             exit 1
           fi
           echo "Veröffentlicht wird: $best (Version $bestv)"
-          echo "### Landingpage: $best (Version $bestv)" >> "$GITHUB_STEP_SUMMARY"
           rm -rf _tmp _site
           mkdir _tmp _site
           unzip -q "$best" -d _tmp
@@ -73,12 +65,22 @@ jobs:
           fi
           cp -a "$(dirname "$idx")"/. _site/
           touch _site/.nojekyll
+          echo "Inhalt von _site:"
+          ls -la _site | head -50
+          test -f _site/lovebarometer/index.html && echo "lovebarometer OK" || echo "lovebarometer FEHLT"
 
       - uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
