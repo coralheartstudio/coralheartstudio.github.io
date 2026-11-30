@@ -1,8 +1,9 @@
-# Landingpage veröffentlichen: ZIP nach upload/ hochladen, den Rest macht dieser Workflow.
-# Die ZIP mit der höchsten Version im Namen gewinnt (z. B. coralheartstudio-1.0.1.zip vor coralheartstudio-1.0.0.zip).
-# Öffentliches Repo: Actions-Minuten kosten nichts.
 name: Landingpage veröffentlichen
 
+# Nimmt die ZIP mit der höchsten Version aus upload/ (coralheartstudio-<Version>.zip),
+# entpackt sie und veröffentlicht sie über GitHub Pages.
+# Die Version darf mit Punkten ODER Unterstrichen ODER Bindestrichen geschrieben sein:
+# coralheartstudio-1.0.18.zip = coralheartstudio-1_0_18.zip = coralheartstudio-1-0-18.zip
 on:
   push:
     branches: [main]
@@ -20,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  veroeffentlichen:
+  deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -28,36 +29,48 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Neueste ZIP entpacken
+      - name: Neueste ZIP wählen und entpacken
+        shell: bash
         run: |
           set -euo pipefail
-          ZIP=$(ls upload/*.zip 2>/dev/null | sort -V | tail -n 1 || true)
-          if [ -z "$ZIP" ]; then echo "::error::Keine ZIP in upload/ gefunden"; exit 1; fi
-          echo "Veröffentliche: $ZIP"
-          rm -rf _roh _site
-          mkdir _roh _site
-          unzip -q "$ZIP" -d _roh
-          rm -rf _roh/__MACOSX
-          # index.html suchen (falls die ZIP einen Ordner um alles enthält)
-          IDX=$(find _roh -maxdepth 3 -name index.html | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
-          if [ -z "$IDX" ]; then echo "::error::Keine index.html in der ZIP"; exit 1; fi
-          cp -a "$(dirname "$IDX")"/. _site/
+          shopt -s nullglob
+          best=""
+          bestv=""
+          for f in upload/coralheartstudio-*.zip; do
+            b="$(basename "$f" .zip)"
+            v="${b#coralheartstudio-}"
+            v="${v//_/.}"
+            v="${v//-/.}"
+            if ! [[ "$v" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+              echo "Übersprungen (Version nicht lesbar): $f"
+              continue
+            fi
+            echo "Gefunden: $f (Version $v)"
+            if [ -z "$bestv" ]; then
+              best="$f"; bestv="$v"
+            else
+              top="$(printf '%s\n%s\n' "$bestv" "$v" | sort -V | tail -n1)"
+              if [ "$top" = "$v" ] && [ "$v" != "$bestv" ]; then
+                best="$f"; bestv="$v"
+              fi
+            fi
+          done
+          if [ -z "$best" ]; then
+            echo "::error::Keine ZIP upload/coralheartstudio-<Version>.zip gefunden."
+            exit 1
+          fi
+          echo "Veröffentlicht wird: $best (Version $bestv)"
+          echo "### Landingpage: $best (Version $bestv)" >> "$GITHUB_STEP_SUMMARY"
+          rm -rf _tmp _site
+          mkdir _tmp _site
+          unzip -q "$best" -d _tmp -x '__MACOSX/*'
+          idx="$(find _tmp -name index.html -not -path '*/__MACOSX/*' -printf '%d %p\n' | sort -n | head -n1 | cut -d' ' -f2-)"
+          if [ -z "$idx" ]; then
+            echo "::error::Keine index.html in der ZIP."
+            exit 1
+          fi
+          cp -a "$(dirname "$idx")"/. _site/
           touch _site/.nojekyll
-          echo "Dateien:"; find _site -type f | sort | head -50
-
-      - name: Testhinweis anwenden
-        run: |
-          python3 - <<'PY'
-          import json, os, re
-          cfg = json.load(open("testhinweis.json")) if os.path.isfile("testhinweis.json") else {}
-          for app in ["atoll", "appbelix"]:
-              if cfg.get(app, True): continue
-              p = f"_site/{app}/index.html"
-              s = open(p, encoding="utf-8").read()
-              s = re.sub(r"<!--TEST-->.*?<!--/TEST-->", "", s, flags=re.S)
-              open(p, "w", encoding="utf-8").write(s)
-              print("Testhinweis entfernt:", app)
-          PY
 
       - uses: actions/configure-pages@v5
 
@@ -67,4 +80,3 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
-        
