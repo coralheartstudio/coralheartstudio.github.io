@@ -39,6 +39,7 @@ jobs:
           for f in upload/coralheartstudio-*.zip; do
             b="$(basename "$f" .zip)"
             v="${b#coralheartstudio-}"
+            v="${v%% *}"
             v="${v//_/.}"
             v="${v//-/.}"
             if ! [[ "$v" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
@@ -63,8 +64,9 @@ jobs:
           echo "### Landingpage: $best (Version $bestv)" >> "$GITHUB_STEP_SUMMARY"
           rm -rf _tmp _site
           mkdir _tmp _site
-          unzip -q "$best" -d _tmp -x '__MACOSX/*'
-          idx="$(find _tmp -name index.html -not -path '*/__MACOSX/*' -printf '%d %p\n' | sort -n | head -n1 | cut -d' ' -f2-)"
+          unzip -q "$best" -d _tmp
+          rm -rf _tmp/__MACOSX
+          idx="$(find _tmp -name index.html -printf '%d %p\n' | sort -n | head -n1 | cut -d' ' -f2-)"
           if [ -z "$idx" ]; then
             echo "::error::Keine index.html in der ZIP."
             exit 1
