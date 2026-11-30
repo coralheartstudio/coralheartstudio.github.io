@@ -1,6 +1,8 @@
 'use strict';
 // Vorlagen: erzeugen das HTML einer Seite. Keine Textinhalte hier, nur Struktur.
 const BASE = 'https://coralheartstudio.github.io/';
+const VERSION = '1.0.18'; // Version der Seite: gleiche Zahl wie im ZIP-Namen upload/coralheartstudio-<Version>.zip
+const X_URL = 'https://x.com/CoralHeartStudi';
 const APPS_SEITEN = ['lovebarometer', 'atoll', 'appbelix'];
 const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E";
 const HERZ = '<svg viewBox="0 0 64 58" aria-hidden="true"><path fill="currentColor" d="M32 57C-14 24 6-6 24 3c4 2 7 5 8 9 1-4 4-7 8-9 18-9 38 21-8 54z"/></svg>';
@@ -75,7 +77,7 @@ function fuss(ctx) {
   const p = praefix(lang, seite);
   const de = lang === 'de';
   const l = (pfad, t) => `<a href="${p}${pfad}/"${de ? '' : ' hreflang="de"'}>${esc(t)}</a>`;
-  return `</main>\n<footer><p>© 2026 Coral Heart Studio</p><p>${l('impressum', ui.impressum)}${l('datenschutz', ui.datenschutz)}</p>${ui.fuss_hinweis ? `<p>${esc(ui.fuss_hinweis)}</p>` : ''}</footer>\n<script src="${p}site.js" defer></script>\n</body></html>`;
+  return `</main>\n<footer><p>© 2026 Coral Heart Studio · v${VERSION}</p><p>${l('impressum', ui.impressum)}${l('datenschutz', ui.datenschutz)}<a href="${X_URL}" target="_blank" rel="noopener me">X</a></p>${ui.fuss_hinweis ? `<p>${esc(ui.fuss_hinweis)}</p>` : ''}</footer>\n<script src="${p}site.js" defer></script>\n</body></html>`;
 }
 
 function startseite(ctx) {
@@ -112,4 +114,4 @@ function appseite(ctx, app) {
     + `<section class="text">${bloecke(c.blocks)}<p class="links">${links}</p><p><a href="${rel(ctx, lang, 'index')}">${esc(ui.alle_apps)}</a></p></section>\n` + fuss(ctx);
 }
 
-module.exports = { BASE, APPS_SEITEN, url, ordner, startseite, appseite };
+module.exports = { VERSION, BASE, APPS_SEITEN, url, ordner, startseite, appseite };
