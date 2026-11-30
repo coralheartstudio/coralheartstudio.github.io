@@ -1,6 +1,8 @@
-name: ZIP einspielen und alte ZIPs löschen (letzte 2 bleiben)
+name: Alte ZIPs löschen (letzte 2 bleiben)
 
 # Läuft bei jedem Upload einer ZIP in upload/ und lässt sich unter "Actions" auch von Hand starten.
+# Veröffentlicht wird die Seite von "Landingpage veröffentlichen" (landingpage.yml).
+# Dieser Workflow räumt nur upload/ auf: alle ZIPs bis auf die 2 neuesten werden gelöscht.
 on:
   workflow_dispatch:
   push:
@@ -10,38 +12,40 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: zip-aufraeumen
+  cancel-in-progress: false
+
 jobs:
-  einspielen:
+  aufraeumen:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Neueste ZIP nach docs/ entpacken, Rest aufräumen
+      - name: Alte ZIPs löschen, die 2 neuesten bleiben
+        shell: bash
         run: |
-          # neueste Version (1_0_9 < 1_0_10), nach Versionsnummer sortiert
-          neueste=$(git ls-files 'upload/coralheartstudio-*.zip' | sort -V | tail -n 1)
-          [ -z "$neueste" ] && exit 0
-          echo "Spiele ein: $neueste"
-
-          # Seite nach docs/ entpacken (bestehende Dateien werden überschrieben)
-          mkdir -p docs
-          unzip -q -o "$neueste" -d docs
-
-          # alle ZIPs löschen, außer den letzten 2
-          git ls-files 'upload/coralheartstudio-*.zip' | sort -V | head -n -2 | xargs -r git rm -q
-
-          # alte Seitendateien im Hauptordner entfernen (nur wenn docs/ die Seite enthält)
-          if [ -f docs/index.html ]; then
-            for f in $(ls -A); do
-              case "$f" in
-                .git|.github|docs|upload|README*|LICENSE*|CNAME) ;;
-                *) rm -rf -- "$f" ;;
-              esac
-            done
-          fi
+          set -euo pipefail
+          # Version aus dem Dateinamen lesen; Punkt, Unterstrich und Bindestrich gelten gleich
+          # (1.0.9 < 1_0_10), zusätzliche Zeichen wie " (1)" werden ignoriert.
+          git ls-files 'upload/coralheartstudio-*.zip' | while IFS= read -r f; do
+            b="$(basename "$f" .zip)"
+            v="${b#coralheartstudio-}"
+            v="${v%% *}"
+            v="${v//_/.}"
+            v="${v//-/.}"
+            printf '%s\t%s\n' "$v" "$f"
+          done | sort -V -k1,1 | head -n -2 | cut -f2- | while IFS= read -r alt; do
+            echo "Lösche: $alt"
+            git rm -q -- "$alt"
+          done
 
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "Seite aktualisiert aus $(basename "$neueste"), alte ZIPs entfernt (letzte 2 bleiben)"
-          git push
+          if git diff --cached --quiet; then
+            echo "Nichts zu löschen."
+          else
+            git commit -m "Alte ZIPs entfernt (letzte 2 bleiben)"
+            git pull --rebase
+            git push
+          fi
