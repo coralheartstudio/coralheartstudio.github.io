@@ -1,8 +1,11 @@
-name: Alte ZIPs löschen (letzte 2 bleiben)
+name: Aufräumen (alte ZIPs und alte Läufe)
 
 # Läuft bei jedem Upload einer ZIP in upload/ und lässt sich unter "Actions" auch von Hand starten.
 # Veröffentlicht wird die Seite von "Landingpage veröffentlichen" (landingpage.yml).
-# Dieser Workflow räumt nur upload/ auf: alle ZIPs bis auf die 2 neuesten werden gelöscht.
+# Dieser Workflow räumt nur auf:
+#   1) In upload/ bleiben die 5 neuesten ZIPs, alle älteren werden gelöscht.
+#   2) Von den Workflow-Läufen (Actions) bleiben die 10 neuesten, alle älteren werden samt Artefakten gelöscht.
+# Andere Dateien im Repo werden nicht angefasst. Der Commit mit GITHUB_TOKEN startet keine weiteren Workflows.
 on:
   workflow_dispatch:
   push:
@@ -11,10 +14,15 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: zip-aufraeumen
   cancel-in-progress: false
+
+env:
+  BEHALTE_ZIPS: 5
+  BEHALTE_LAEUFE: 10
 
 jobs:
   aufraeumen:
@@ -22,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Alte ZIPs löschen, die 2 neuesten bleiben
+      - name: Alte ZIPs löschen, die 5 neuesten bleiben
         shell: bash
         run: |
           set -euo pipefail
@@ -35,7 +43,7 @@ jobs:
             v="${v//_/.}"
             v="${v//-/.}"
             printf '%s\t%s\n' "$v" "$f"
-          done | sort -V -k1,1 | head -n -2 | cut -f2- | while IFS= read -r alt; do
+          done | sort -V -k1,1 | head -n -"$BEHALTE_ZIPS" | cut -f2- | while IFS= read -r alt; do
             echo "Lösche: $alt"
             git rm -q -- "$alt"
           done
@@ -45,7 +53,23 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nichts zu löschen."
           else
-            git commit -m "Alte ZIPs entfernt (letzte 2 bleiben)"
+            git commit -m "Alte ZIPs entfernt (letzte $BEHALTE_ZIPS bleiben)"
             git pull --rebase
             git push
           fi
+
+      - name: Alte Workflow-Läufe löschen, die 10 neuesten bleiben
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" \
+            --jq '.workflow_runs[] | [.id, .created_at] | @tsv' \
+            | sort -k2 -r | awk -v n="$BEHALTE_LAEUFE" 'NR>n {print $1}' > alte-laeufe.txt
+          echo "Zu löschende Läufe: $(wc -l < alte-laeufe.txt)"
+          while read -r id; do
+            [ -n "$id" ] || continue
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$id" >/dev/null 2>&1 \
+              && echo "Lauf $id gelöscht" || echo "Lauf $id übersprungen (läuft noch oder nicht löschbar)"
+          done < alte-laeufe.txt
